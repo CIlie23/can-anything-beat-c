@@ -1,8 +1,9 @@
 # Results: ryzen-win (windows)
 
-- Date: 2026-11-30 14:09
+- Date: 2026-11-30 15:48
 - Mandelbrot threads: 16
-- Pause before each benchmark: 10 s
+- Pause before each benchmark: 30 s
+- C/C++ compiler: gcc.exe (Rev7, Built by MSYS2 project) 16.2.0 / g++.exe (Rev7, Built by MSYS2 project) 16.2.0; Goose: goose -o, then the C compiler
 - hyperfine 2.0.0, warm-ups 3, at least 10 runs
 - Ratio = language mean / C mean (below 1.00 is faster than C)
 
@@ -10,177 +11,177 @@
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 8.6 ms | ±6.2% | 1.00 | - |
-| cpp | 8.4 ms | ±6.7% | 0.98 | - |
-| rust | 9.6 ms | ±5.1% | 1.12 | - |
-| zig | 7.0 ms | ±6.0% | 0.82 | - |
-| go | 11.4 ms | ±5.4% | 1.32 | - |
-| goose | 8.5 ms | ±6.5% | 0.99 | - |
+| c | 8.4 ms | ±9.0% | 1.00 | - |
+| cpp | 8.4 ms | ±5.6% | 0.99 | - |
+| rust | 9.9 ms | ±5.9% | 1.18 | - |
+| zig | 7.3 ms | ±5.4% | 0.86 | - |
+| go | 11.3 ms | ±4.8% | 1.34 | - |
+| goose | 8.2 ms | ±6.1% | 0.97 | - |
 
 ## nbody small (1000000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 65.1 ms | ±1.2% | 1.00 | - |
-| cpp | 65.7 ms | ±0.9% | 1.01 | - |
-| rust | 48.8 ms | ±1.4% | 0.75 | - |
-| zig | 50.6 ms | ±1.3% | 0.78 | - |
-| go | 88.3 ms | ±1.3% | 1.36 | - |
-| goose | 66.2 ms | ±0.8% | 1.02 | - |
+| c | 65.4 ms | ±1.0% | 1.00 | - |
+| cpp | 66.9 ms | ±6.2% | 1.02 | - |
+| rust | 48.6 ms | ±1.6% | 0.74 | - |
+| zig | 49.7 ms | ±1.1% | 0.76 | - |
+| go | 87.9 ms | ±1.1% | 1.34 | - |
+| goose | 65.6 ms | ±1.2% | 1.00 | - |
 
 ## nbody medium (5000000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 289.6 ms | ±0.2% | 1.00 | - |
-| cpp | 289.4 ms | ±0.3% | 1.00 | - |
-| rust | 201.2 ms | ±0.4% | 0.69 | - |
-| zig | 219.4 ms | ±0.4% | 0.76 | - |
-| go | 390.0 ms | ±0.3% | 1.35 | - |
-| goose | 291.9 ms | ±0.2% | 1.01 | - |
+| c | 289.0 ms | ±0.3% | 1.00 | - |
+| cpp | 289.8 ms | ±0.5% | 1.00 | - |
+| rust | 201.7 ms | ±0.4% | 0.70 | - |
+| zig | 219.7 ms | ±0.4% | 0.76 | - |
+| go | 388.9 ms | ±0.3% | 1.35 | - |
+| goose | 290.6 ms | ±0.3% | 1.01 | - |
 
 ## nbody large (20000000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 1.134 s | ±0.2% | 1.00 | - |
-| cpp | 1.131 s | ±0.3% | 1.00 | - |
-| rust | 772.3 ms | ±0.2% | 0.68 | - |
-| zig | 852.4 ms | ±0.1% | 0.75 | - |
-| go | 1.519 s | ±0.2% | 1.34 | - |
+| c | 1.130 s | ±0.1% | 1.00 | - |
+| cpp | 1.128 s | ±0.4% | 1.00 | - |
+| rust | 772.7 ms | ±0.2% | 0.68 | - |
+| zig | 853.5 ms | ±0.1% | 0.76 | - |
+| go | 1.518 s | ±0.2% | 1.34 | - |
 | goose | 1.132 s | ±0.2% | 1.00 | - |
 
 ## sort small (1000000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 78.3 ms | ±0.8% | 1.00 | - |
+| c | 78.2 ms | ±0.8% | 1.00 | - |
 | cpp | 82.5 ms | ±0.8% | 1.05 | - |
-| rust | 81.9 ms | ±0.6% | 1.05 | - |
-| zig | 89.7 ms | ±0.5% | 1.14 | - |
-| go | 91.8 ms | ±1.2% | 1.17 | - |
-| goose | 80.9 ms | ±0.5% | 1.03 | - |
+| rust | 82.2 ms | ±1.6% | 1.05 | - |
+| zig | 89.8 ms | ±0.5% | 1.15 | - |
+| go | 91.8 ms | ±1.1% | 1.17 | - |
+| goose | 80.8 ms | ±0.7% | 1.03 | - |
 
 ## sort medium (3000000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 230.4 ms | ±0.3% | 1.00 | - |
-| cpp | 236.1 ms | ±0.2% | 1.02 | - |
-| rust | 239.2 ms | ±0.3% | 1.04 | - |
-| zig | 269.8 ms | ±0.2% | 1.17 | - |
-| go | 262.9 ms | ±0.6% | 1.14 | - |
-| goose | 238.6 ms | ±0.2% | 1.04 | - |
+| c | 230.2 ms | ±0.5% | 1.00 | - |
+| cpp | 236.4 ms | ±0.3% | 1.03 | - |
+| rust | 238.7 ms | ±0.2% | 1.04 | - |
+| zig | 270.1 ms | ±0.2% | 1.17 | - |
+| go | 262.9 ms | ±0.7% | 1.14 | - |
+| goose | 239.3 ms | ±1.1% | 1.04 | - |
 
 ## sort large (10000000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 794.0 ms | ±0.2% | 1.00 | - |
-| cpp | 801.2 ms | ±0.1% | 1.01 | - |
-| rust | 821.5 ms | ±0.5% | 1.03 | - |
-| zig | 941.7 ms | ±0.2% | 1.19 | - |
-| go | 900.2 ms | ±0.4% | 1.13 | - |
-| goose | 816.3 ms | ±0.2% | 1.03 | - |
+| c | 793.9 ms | ±0.1% | 1.00 | - |
+| cpp | 800.7 ms | ±0.2% | 1.01 | - |
+| rust | 821.2 ms | ±0.5% | 1.03 | - |
+| zig | 939.3 ms | ±0.2% | 1.18 | - |
+| go | 896.9 ms | ±0.4% | 1.13 | - |
+| goose | 817.6 ms | ±0.2% | 1.03 | - |
 
 ## binary_trees small (14)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 124.0 ms | ±0.4% | 1.00 | - |
-| cpp | 150.4 ms | ±2.7% | 1.21 | - |
-| rust | 139.4 ms | ±2.2% | 1.12 | - |
-| zig | 58.1 ms | ±1.0% | 0.47 | - |
-| go | 76.0 ms | ±2.6% | 0.61 | - |
-| goose | 18.2 ms | ±2.9% | 0.15 | - |
+| c | 123.8 ms | ±0.3% | 1.00 | - |
+| cpp | 151.3 ms | ±1.9% | 1.22 | - |
+| rust | 138.7 ms | ±1.6% | 1.12 | - |
+| zig | 57.9 ms | ±0.8% | 0.47 | - |
+| go | 76.4 ms | ±2.9% | 0.62 | - |
+| goose | 18.1 ms | ±3.0% | 0.15 | - |
 
 ## binary_trees medium (16)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 569.6 ms | ±0.3% | 1.00 | - |
-| cpp | 657.6 ms | ±0.6% | 1.15 | - |
-| rust | 641.4 ms | ±1.3% | 1.13 | - |
-| zig | 244.2 ms | ±0.6% | 0.43 | - |
-| go | 338.9 ms | ±1.0% | 0.60 | - |
-| goose | 52.6 ms | ±1.4% | 0.09 | - |
+| c | 570.7 ms | ±0.6% | 1.00 | - |
+| cpp | 659.9 ms | ±0.9% | 1.16 | - |
+| rust | 640.4 ms | ±0.4% | 1.12 | - |
+| zig | 244.7 ms | ±0.4% | 0.43 | - |
+| go | 343.0 ms | ±1.4% | 0.60 | - |
+| goose | 52.7 ms | ±1.4% | 0.09 | - |
 
 ## binary_trees large (18)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 2.612 s | ±0.7% | 1.00 | - |
-| cpp | 2.985 s | ±0.5% | 1.14 | - |
-| rust | 2.911 s | ±0.3% | 1.11 | - |
-| zig | 1.152 s | ±0.4% | 0.44 | - |
-| go | 1.292 s | ±0.7% | 0.49 | - |
-| goose | 209.2 ms | ±0.8% | 0.08 | - |
+| c | 2.620 s | ±1.4% | 1.00 | - |
+| cpp | 2.994 s | ±0.7% | 1.14 | - |
+| rust | 2.914 s | ±0.4% | 1.11 | - |
+| zig | 1.148 s | ±0.3% | 0.44 | - |
+| go | 1.294 s | ±0.6% | 0.49 | - |
+| goose | 210.1 ms | ±1.5% | 0.08 | - |
 
 ## hashmap small (500000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 50.8 ms | ±1.2% | 1.00 | - |
-| cpp | 56.8 ms | ±1.3% | 1.12 | - |
-| rust | 53.4 ms | ±1.3% | 1.05 | - |
-| zig | 53.2 ms | ±1.1% | 1.05 | - |
-| go | 70.7 ms | ±1.5% | 1.39 | - |
-| goose | 58.7 ms | ±4.5% | 1.16 | - |
+| c | 50.9 ms | ±1.4% | 1.00 | - |
+| cpp | 56.7 ms | ±1.2% | 1.12 | - |
+| rust | 53.6 ms | ±1.5% | 1.05 | - |
+| zig | 53.2 ms | ±1.4% | 1.05 | - |
+| go | 70.8 ms | ±1.5% | 1.39 | - |
+| goose | 56.7 ms | ±1.4% | 1.11 | - |
 
 ## hashmap medium (1500000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 142.4 ms | ±0.5% | 1.00 | - |
-| cpp | 157.3 ms | ±1.0% | 1.10 | - |
-| rust | 149.2 ms | ±1.0% | 1.05 | - |
-| zig | 156.4 ms | ±0.6% | 1.10 | - |
-| go | 198.3 ms | ±0.7% | 1.39 | - |
-| goose | 168.0 ms | ±0.5% | 1.18 | - |
+| c | 142.6 ms | ±0.7% | 1.00 | - |
+| cpp | 157.3 ms | ±0.7% | 1.10 | - |
+| rust | 149.8 ms | ±0.9% | 1.05 | - |
+| zig | 156.6 ms | ±0.7% | 1.10 | - |
+| go | 198.6 ms | ±2.2% | 1.39 | - |
+| goose | 167.6 ms | ±0.6% | 1.18 | - |
 
 ## hashmap large (5000000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 505.0 ms | ±0.6% | 1.00 | - |
-| cpp | 521.9 ms | ±0.5% | 1.03 | - |
-| rust | 519.7 ms | ±0.9% | 1.03 | - |
-| zig | 555.6 ms | ±0.5% | 1.10 | - |
-| go | 683.7 ms | ±0.6% | 1.35 | - |
-| goose | 579.3 ms | ±0.3% | 1.15 | - |
+| c | 502.5 ms | ±0.3% | 1.00 | - |
+| cpp | 524.6 ms | ±1.6% | 1.04 | - |
+| rust | 521.4 ms | ±0.5% | 1.04 | - |
+| zig | 557.5 ms | ±0.3% | 1.11 | - |
+| go | 686.1 ms | ±0.6% | 1.37 | - |
+| goose | 592.3 ms | ±2.9% | 1.18 | - |
 
-## mandelbrot small (1000)
-
-| language | mean | spread | ratio to C | peak mem (KB) |
-|---|---|---|---|---|
-| c | 17.0 ms | ±4.0% | 1.00 | - |
-| cpp | 17.4 ms | ±3.9% | 1.02 | - |
-| rust | 15.8 ms | ±4.5% | 0.93 | - |
-| zig | 14.0 ms | ±5.6% | 0.82 | - |
-| go | 18.5 ms | ±3.9% | 1.09 | - |
-| goose | 14.3 ms | ±4.0% | 0.84 | - |
-
-## mandelbrot medium (4000)
+## mandelbrot small (2000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 82.4 ms | ±15.0% | 1.00 | - |
-| cpp | 82.2 ms | ±13.7% | 1.00 | - |
-| rust | 87.1 ms | ±14.6% | 1.06 | - |
-| zig | 86.7 ms | ±14.2% | 1.05 | - |
-| go | 87.7 ms | ±13.5% | 1.06 | - |
-| goose | 75.0 ms | ±9.6% | 0.91 | - |
+| c | 31.0 ms | ±17.2% | 1.00 | - |
+| cpp | 28.4 ms | ±6.2% | 0.91 | - |
+| rust | 28.6 ms | ±11.8% | 0.92 | - |
+| zig | 28.8 ms | ±16.8% | 0.93 | - |
+| go | 30.6 ms | ±9.5% | 0.99 | - |
+| goose | 25.5 ms | ±5.4% | 0.82 | - |
 
-## mandelbrot large (12000)
+## mandelbrot medium (8000)
 
 | language | mean | spread | ratio to C | peak mem (KB) |
 |---|---|---|---|---|
-| c | 600.2 ms | ±5.8% | 1.00 | - |
-| cpp | 619.0 ms | ±7.1% | 1.03 | - |
-| rust | 637.1 ms | ±5.9% | 1.06 | - |
-| zig | 666.1 ms | ±6.9% | 1.11 | - |
-| go | 648.9 ms | ±4.3% | 1.08 | - |
-| goose | 604.9 ms | ±6.2% | 1.01 | - |
+| c | 264.9 ms | ±1.0% | 1.00 | - |
+| cpp | 268.7 ms | ±2.6% | 1.01 | - |
+| rust | 297.3 ms | ±8.0% | 1.12 | - |
+| zig | 291.3 ms | ±3.8% | 1.10 | - |
+| go | 285.5 ms | ±3.0% | 1.08 | - |
+| goose | 263.6 ms | ±1.2% | 1.00 | - |
+
+## mandelbrot large (24000)
+
+| language | mean | spread | ratio to C | peak mem (KB) |
+|---|---|---|---|---|
+| c | 2.441 s | ±5.5% | 1.00 | - |
+| cpp | 2.399 s | ±4.2% | 0.98 | - |
+| rust | 2.562 s | ±4.6% | 1.05 | - |
+| zig | 2.678 s | ±5.3% | 1.10 | - |
+| go | 2.569 s | ±2.2% | 1.05 | - |
+| goose | 2.440 s | ±3.7% | 1.00 | - |
 
 ## Binary size (bytes, not stripped)
 
@@ -201,24 +202,11 @@ C, C++ and Rust link a precompiled one. Goose = translate + gcc.
 
 | test | c | cpp | rust | zig | go | goose |
 |---|---|---|---|---|---|---|
-| startup | 185.8 ms | 190.3 ms | 468.2 ms | - | - | 940.9 ms |
-| nbody | 260.0 ms | 405.8 ms | 602.9 ms | - | - | 1.397 s |
-| sort | 273.4 ms | 470.1 ms | 592.2 ms | - | - | 1.063 s |
-| binary_trees | 332.2 ms | 986.8 ms | 552.5 ms | - | - | 1.080 s |
-| hashmap | 240.4 ms | 475.7 ms | 621.0 ms | - | - | 1.101 s |
-| mandelbrot | 231.8 ms | 725.8 ms | 896.9 ms | - | - | 1.110 s |
+| startup | 186.2 ms | 192.6 ms | 465.2 ms | 299.1 ms* | 2.836 s* | 941.5 ms |
+| nbody | 259.5 ms | 410.1 ms | 606.9 ms | 10.560 s* | 4.474 s* | 1.401 s |
+| sort | 272.8 ms | 470.3 ms | 591.7 ms | 10.253 s* | 4.608 s* | 1.066 s |
+| binary_trees | 333.0 ms | 990.1 ms | 659.1 ms | 10.179 s* | 4.547 s* | 1.079 s |
+| hashmap | 241.5 ms | 475.4 ms | 615.5 ms | 10.308 s* | 4.476 s* | 1.107 s |
+| mandelbrot | 234.7 ms | 726.8 ms | 897.0 ms | 10.302 s* | 4.478 s* | 1.116 s |
 
-## Skipped or failed
-
-- startup/zig: compile-time run failed (build)
-- startup/go: compile-time run failed (build)
-- nbody/zig: compile-time run failed (build)
-- nbody/go: compile-time run failed (build)
-- sort/zig: compile-time run failed (build)
-- sort/go: compile-time run failed (build)
-- binary_trees/zig: compile-time run failed (build)
-- binary_trees/go: compile-time run failed (build)
-- hashmap/zig: compile-time run failed (build)
-- hashmap/go: compile-time run failed (build)
-- mandelbrot/zig: compile-time run failed (build)
-- mandelbrot/go: compile-time run failed (build)
+\* hyperfine could not run the clean step here, so run.py timed the same clean-then-build loop itself (wall clock around the build).
