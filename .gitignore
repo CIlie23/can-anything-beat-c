@@ -9,3 +9,6 @@ tests/startup/goose/startup.c
 scripts/bin/
 results/raw/*/json/
 results/raw/build_*.log
+.venv/
+__pycache__/
+*.py[cod]
