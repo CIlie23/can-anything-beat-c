@@ -71,6 +71,15 @@ def native(path) -> str:
     return p
 
 
+def python_exe() -> str:
+    """This Python as a real file a native Windows program can start
+    (MSYS2's /usr/bin/python is a link without .exe)."""
+    exe = os.path.realpath(sys.executable)
+    if WINDOWS and not exe.lower().endswith(".exe") and os.path.exists(exe + ".exe"):
+        exe += ".exe"
+    return exe
+
+
 def quote(s: str) -> str:
     return f'"{s}"' if " " in s else s
 
@@ -89,12 +98,33 @@ def goose_bin() -> Path | None:
     return b if b.exists() else None
 
 
+def find_compiler(env_var: str, names: list[str]) -> str | None:
+    """$CC / $CXX if set, else the first of names on PATH (gcc first; Termux has clang)."""
+    if os.environ.get(env_var):
+        return os.environ[env_var]
+    return next((n for n in names if shutil.which(n)), None)
+
+
+CC = find_compiler("CC", ["gcc", "clang", "cc"])
+CXX = find_compiler("CXX", ["g++", "clang++", "c++"])
+TRANSLATED = "translated.c"  # Goose translated to C on a laptop, for devices without goose
+
+
+def goose_mode() -> str | None:
+    """'goose' if the compiler is here, 'translated' if only pre-translated C, else None."""
+    if goose_bin() is not None:
+        return "goose"
+    if any((ROOT / "tests").glob(f"*/goose/{TRANSLATED}")):
+        return "translated"
+    return None
+
+
 def toolchain_ok(lang: str) -> bool:
-    need = {"c": ["gcc"], "cpp": ["g++"], "rust": ["cargo"], "zig": ["zig"],
-            "go": ["go"], "goose": ["gcc"]}[lang]
-    if lang == "goose" and goose_bin() is None:
+    need = {"c": [CC], "cpp": [CXX], "rust": ["cargo"], "zig": ["zig"],
+            "go": ["go"], "goose": [CC]}[lang]
+    if lang == "goose" and goose_mode() is None:
         return False
-    return all(shutil.which(t) for t in need)
+    return all(t and shutil.which(t) for t in need)
 
 
 class Build:
@@ -109,6 +139,8 @@ class Build:
             self.env["GOCACHE"] = str(self.dir / ".gocache")
 
     def exists(self) -> bool:
+        if self.lang == "goose" and goose_mode() == "translated":
+            return (self.dir / TRANSLATED).exists()
         return (self.dir / SOURCES[self.lang]).exists()
 
     @property
@@ -122,13 +154,13 @@ class Build:
     def steps(self) -> list[tuple[str, list[str], list[str] | None]]:
         """(step name, build command, clean command or None)."""
         d, out = self.dir, self.bindir / (self.test + EXE)
-        py = [sys.executable, str(ROOT / "scripts" / "run.py"), "--clean"]
+        py = [python_exe(), str(ROOT / "scripts" / "run.py"), "--clean"]
         L = self.lang
         if L == "c":
-            return [("build", ["gcc", "-O3", str(d / "main.c"), "-o", str(out),
+            return [("build", [CC, "-O3", str(d / "main.c"), "-o", str(out),
                                "-lm", "-pthread"], None)]
         if L == "cpp":
-            return [("build", ["g++", "-O3", str(d / "main.cpp"), "-o", str(out),
+            return [("build", [CXX, "-O3", str(d / "main.cpp"), "-o", str(out),
                                "-lm", "-pthread"], None)]
         if L == "rust":
             m = str(d / "Cargo.toml")
@@ -145,10 +177,13 @@ class Build:
             return [("build", ["go", "build", "-o", str(out), str(d / "main.go")],
                      py + [str(d / ".gocache")])]
         if L == "goose":
+            if goose_mode() == "translated":  # ARM devices: C translated on a laptop
+                return [("cc", [CC, "-O3", str(d / TRANSLATED), "-o", str(out),
+                                "-lm", "-pthread"], None)]
             c_file = self.bindir / (self.test + ".c")
             return [("translate", [str(goose_bin()), "-o", str(c_file),
                                    "--standalone", str(d / "main.goose")], None),
-                    ("cc", ["gcc", "-O3", str(c_file), "-o", str(out),
+                    ("cc", [CC, "-O3", str(c_file), "-o", str(out),
                             "-lm", "-pthread"], None)]
         raise ValueError(L)
 
@@ -196,7 +231,7 @@ def build_peakmem() -> bool:
     if WINDOWS:
         return False
     PEAKMEM.parent.mkdir(exist_ok=True)
-    cc = shutil.which("gcc") or shutil.which("cc") or shutil.which("clang")
+    cc = CC
     r = subprocess.run([cc, "-O2", str(ROOT / "scripts" / "peakmem.c"), "-o", str(PEAKMEM)],
                        capture_output=True, text=True) if cc else None
     if not r or r.returncode != 0:
@@ -230,7 +265,16 @@ def hyperfine(command: str, json_path: Path, cfg: dict, prepare: str | None = No
     if prepare:
         cmd += ["--prepare", prepare]
     cmd.append(command)
-    r = subprocess.run(cmd, env=env)
+    json_path.unlink(missing_ok=True)
+    if compile_time:  # keep hyperfine's error text if it fails
+        r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+        print(r.stdout, end="", flush=True)
+        if r.returncode != 0:
+            logf = json_path.with_suffix(".error.log")
+            logf.write_text(" ".join(cmd) + "\n\n" + r.stdout + r.stderr)
+            log(f"hyperfine failed, details in {logf.name}")
+    else:
+        r = subprocess.run(cmd, env=env)
     if r.returncode != 0 or not json_path.exists():
         return None
     res = json.loads(json_path.read_text())["results"][0]
@@ -238,6 +282,41 @@ def hyperfine(command: str, json_path: Path, cfg: dict, prepare: str | None = No
         return [t * 1000.0 for t in res["times"]]
     return [m["time_wall_clock"]["value"] * 1000.0  # hyperfine 2.x
             for m in res["measurements"]]
+
+
+def time_build_directly(cmd: list[str], clean: list[str] | None, env: dict,
+                        cfg: dict) -> list[float] | None:
+    """Fallback when hyperfine can't run the clean step: same clean-then-build
+    loop, timed here (wall clock around the build process)."""
+    run = cfg["run"]
+
+    def do_clean():
+        if not clean:
+            return
+        if "--clean" in clean:  # our own clean helper: just delete the folders
+            for p in clean[clean.index("--clean") + 1:]:
+                shutil.rmtree(p, ignore_errors=True)
+        else:
+            subprocess.run(clean, env=env, capture_output=True)
+
+    times = []
+    for i in range(run.get("compile_warmups", 1) + run.get("compile_runs", 5)):
+        do_clean()
+        t0 = time.perf_counter()
+        r = subprocess.run(cmd, env=env, capture_output=True)
+        t = (time.perf_counter() - t0) * 1000.0
+        if r.returncode != 0:
+            return None
+        if i >= run.get("compile_warmups", 1):
+            times.append(t)
+    return times
+
+
+def compiler_version(cc: str | None) -> str:
+    if not cc:
+        return "none"
+    r = subprocess.run([cc, "--version"], capture_output=True, text=True)
+    return (r.stdout.splitlines() or [cc])[0].strip()
 
 
 def fmt(ms: float) -> str:
@@ -259,12 +338,33 @@ def main() -> int:
     ap.add_argument("--cooldown", type=float, default=None,
                     help="seconds to pause before each benchmark (default 5; 30 on Android)")
     ap.add_argument("--no-compile-time", action="store_true")
+    ap.add_argument("--compile-only", action="store_true",
+                    help="only measure compile time (keeps an earlier timing run's files)")
+    ap.add_argument("--translate-goose", action="store_true",
+                    help="laptop only: write tests/*/goose/translated.c for ARM devices, then stop")
     ap.add_argument("--clean", nargs="+", help=argparse.SUPPRESS)
     a = ap.parse_args()
 
     if a.clean:  # used by hyperfine --prepare
         for p in a.clean:
             shutil.rmtree(p, ignore_errors=True)
+        return 0
+    if a.translate_goose:
+        g = goose_bin()
+        if g is None:
+            print("goose not found (set GOOSE_DIR or GOOSE_BIN)")
+            return 1
+        os.chdir(ROOT)  # relative paths, so no machine path ends up in the C files
+        for t in TESTS:
+            src = Path("tests") / t / "goose" / "main.goose"
+            if src.exists():
+                out = src.with_name(TRANSLATED)
+                r = subprocess.run([native(g), "-o", str(out), "--standalone", str(src)],
+                                   capture_output=True, text=True)
+                print(("ok    " if r.returncode == 0 else "FAIL  ") + str(out), r.stderr.strip())
+        commit = subprocess.run(["git", "-C", str(g.parent.parent), "rev-parse", "HEAD"],
+                                capture_output=True, text=True).stdout.strip()
+        print(f"translated with goose at commit {commit or 'unknown'}")
         return 0
     if not a.device:
         ap.error("--device is required")
@@ -317,7 +417,7 @@ def main() -> int:
                 built[(test, lang)] = b
 
     checked: dict[tuple[str, str, str], bool] = {}
-    for test in tests:
+    for test in ([] if a.compile_only else tests):
         c = built.get((test, "c"))
         for size in (["-"] if test == "startup" else sizes):
             n = None if test == "startup" else cfg["sizes"][test][size]
@@ -336,13 +436,15 @@ def main() -> int:
                 if not ok:
                     problem(f"{test}/{lang} {size}: output {out!r} != C {ref!r}, not timed")
                     rows.append([lang, test, size, a.device, OS_NAME, "", "", "", "false"])
-    log("checks done: {} ok, {} mismatched".format(
-        sum(checked.values()), sum(not v for v in checked.values())))
+    if not a.compile_only:
+        log("checks done: {} ok, {} mismatched".format(
+            sum(checked.values()), sum(not v for v in checked.values())))
 
     # ---- 3-4. timing and memory
     todo = sum(1 for v in checked.values() if v)
     done = 0
-    log(f"timing {todo} benchmarks, {a.cooldown:g} s pause before each")
+    if todo:
+        log(f"timing {todo} benchmarks, {a.cooldown:g} s pause before each")
     for test in tests:
         for size in (["-"] if test == "startup" else sizes):
             n = None if test == "startup" else cfg["sizes"][test][size]
@@ -378,42 +480,53 @@ def main() -> int:
         size_rows.append([lang, test, a.device, OS_NAME, b.binary.stat().st_size])
 
     # ---- 6. compile time
+    fallback: set = set()
     if compile_time:
-        py_ok = True
         for (test, lang), b in built.items():
             for step, cmd, clean in b.steps():
                 log(f"compile time {test}/{lang} ({step})")
+                timer = "hyperfine"
                 times = hyperfine(cmdline(cmd), jdir / f"compile_{lang}_{test}_{step}.json",
                                   cfg, prepare=cmdline(clean) if clean else None, env=b.env,
                                   compile_time=True)
                 if times is None:
+                    log(f"retrying {test}/{lang} ({step}) timed by run.py instead")
+                    timer = "run.py"
+                    times = time_build_directly(cmd, clean, b.env, cfg)
+                if times is None:
                     problem(f"{test}/{lang}: compile-time run failed ({step})")
                     continue
+                if timer == "run.py":
+                    fallback.add((test, lang))
                 for i, t in enumerate(times, 1):
-                    comp_rows.append([lang, test, step, a.device, OS_NAME, i, f"{t:.4f}"])
+                    comp_rows.append([lang, test, step, a.device, OS_NAME, i,
+                                      f"{t:.4f}", timer])
                 m = statistics.mean(times)
                 comp_summary[(test, lang)] = comp_summary.get((test, lang), 0.0) + m
             b.build()  # leave a normal build behind
 
     # ---- write everything
-    with open(main_csv, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(cfg["csv"]["columns"].split(","))
-        w.writerows(rows)
-    with open(raw / f"{a.device}-sizes.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["language", "test", "device", "os", "bytes"])
-        w.writerows(size_rows)
+    if not a.compile_only:  # never overwrite a timing run's files with an empty one
+        with open(main_csv, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(cfg["csv"]["columns"].split(","))
+            w.writerows(rows)
+        with open(raw / f"{a.device}-sizes.csv", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["language", "test", "device", "os", "bytes"])
+            w.writerows(size_rows)
     if comp_rows:
         with open(raw / f"{a.device}-compile.csv", "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["language", "test", "step", "device", "os", "run", "time_ms"])
+            w.writerow(["language", "test", "step", "device", "os", "run", "time_ms", "timer"])
             w.writerows(comp_rows)
 
     md = [f"# Results: {a.device} ({OS_NAME})", "",
           f"- Date: {time.strftime('%Y-%m-%d %H:%M')}",
           f"- Mandelbrot threads: {a.threads}" + (f", pinned to CPUs {a.pin}" if pin else ""),
           f"- Pause before each benchmark: {a.cooldown:g} s",
+          f"- C/C++ compiler: {compiler_version(CC)} / {compiler_version(CXX)}; "
+          f"Goose: {'pre-translated C (translated.c) compiled here' if goose_mode() == 'translated' else 'goose -o, then the C compiler'}",
           f"- {hv.strip()}, warm-ups {cfg['run']['warmups']}, "
           f"at least {cfg['run']['min_runs']} runs",
           "- Ratio = language mean / C mean (below 1.00 is faster than C)", ""]
@@ -450,14 +563,19 @@ def main() -> int:
                "| test | " + " | ".join(langs) + " |", "|---" * (len(langs) + 1) + "|"]
         for test in tests:
             md.append(f"| {test} | " + " | ".join(
-                fmt(comp_summary[(test, l)]) if (test, l) in comp_summary else "-"
+                (fmt(comp_summary[(test, l)]) + ("*" if (test, l) in fallback else ""))
+                if (test, l) in comp_summary else "-"
                 for l in langs) + " |")
+        if fallback:
+            md += ["", "\\* hyperfine could not run the clean step here, so run.py timed "
+                   "the same clean-then-build loop itself (wall clock around the build)."]
         md.append("")
     if problems:
         md += ["## Skipped or failed", ""] + [f"- {p}" for p in problems] + [""]
-    (raw / f"{a.device}-summary.md").write_text("\n".join(md))
+    name = f"{a.device}-compile-summary.md" if a.compile_only else f"{a.device}-summary.md"
+    (raw / name).write_text("\n".join(md))
 
-    log(f"done. Paste results/raw/{a.device}-summary.md into chat.")
+    log(f"done. Paste results/raw/{name} into chat.")
     if problems:
         log(f"{len(problems)} things were skipped or failed, listed in the summary.")
     return 0
