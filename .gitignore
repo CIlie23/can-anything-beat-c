@@ -5,3 +5,7 @@ zig-cache/
 *.o
 tests/startup/goose/startup.c
 **/bin/
+.gocache/
+scripts/bin/
+results/raw/*/json/
+results/raw/build_*.log

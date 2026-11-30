@@ -12,7 +12,9 @@ windows_cc = "mingw-gcc"            # proposed, confirm with friend
 
 [run]
 warmups = 3                         # hyperfine --warmup
-min_runs = 10                       # hyperfine --runs
+min_runs = 10                       # hyperfine --min-runs
+compile_warmups = 1                 # compile time: clean builds are slow (Zig, Go
+compile_runs = 5                    # rebuild their std) and barely vary
 march_native = false                # optional extra run only, labelled
 fast_math = false                   # never
 
@@ -31,13 +33,13 @@ pivot = "middle element"            # same rule in every language
 element = "i64"
 seed = 12345                        # TBD: pick once, never change
 
-[sizes]                             # TBD: fill after timing the C versions (week 1 rule)
-# nbody_steps       = { small = 0, medium = 0, large = 0 }
-# sort_elements     = { small = 0, medium = 0, large = 0 }
-# binary_trees_depth = { small = 0, medium = 0, large = 0 }
-# hashmap_entries   = { small = 0, medium = 0, large = 0 }
-# mandelbrot_pixels = { small = 0, medium = 0, large = 0 }
-# cross-device comparisons use the largest size every device can run (A5 Ready: 1 GB RAM)
+[sizes]                             # PROVISIONAL: large ~ 0.5-3 s for C on the Ryzen (Nov 29)
+                                    # confirm after timing C on the UNO Q (the A5 Ready is an extra)
+nbody        = { small = 1000000, medium = 5000000, large = 20000000 }   # steps
+sort         = { small = 1000000, medium = 3000000, large = 10000000 }   # elements
+binary_trees = { small = 14,      medium = 16,      large = 18 }         # max depth
+hashmap      = { small = 500000,  medium = 1500000, large = 5000000 }    # keys
+mandelbrot   = { small = 1000,    medium = 4000,    large = 12000 }      # image side, pixels
 
 [mandelbrot]
 threads = "TBD per device"          # fixed per device, same for every language

@@ -30,3 +30,18 @@ Porting notes:
   across threads, per-thread counters summed after join.
 - nbody: dt = 0.01, standard 5-body data, `offset_momentum` once before the loop.
   No `-ffast-math`. Compare to a fixed number of digits across x86 and ARM.
+
+## Folder layout (scripts/run.py looks for exactly these)
+
+```
+tests/<test>/c/main.c
+tests/<test>/cpp/main.cpp
+tests/<test>/rust/Cargo.toml + src/main.rs   (any package name)
+tests/<test>/zig/main.zig
+tests/<test>/go/main.go
+tests/<test>/goose/main.goose
+```
+
+`<test>` is one of: startup, nbody, sort, binary_trees, hashmap, mandelbrot.
+Sizes come from the command line (see the table above); never hard-code them.
+A language with no file yet is skipped, so ports can land one at a time.
