@@ -1,0 +1,7 @@
+language,test,device,os,bytes
+c,mandelbrot,nord4-mt,android,7688
+cpp,mandelbrot,nord4-mt,android,50360
+rust,mandelbrot,nord4-mt,android,596360
+zig,mandelbrot,nord4-mt,android,3925056
+go,mandelbrot,nord4-mt,android,2548992
+goose,mandelbrot,nord4-mt,android,30904

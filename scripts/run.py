@@ -170,7 +170,7 @@ class Build:
         if L == "zig":
             cache = d / ".zig-cache"
             return [("build", ["zig", "build-exe", str(d / "main.zig"), "-O",
-                               "ReleaseFast", f"-femit-bin={out}",
+                               "ReleaseFast", *(["-mcpu=baseline"] if ANDROID else []), f"-femit-bin={out}",
                                "--cache-dir", str(cache)],
                      py + [str(cache)])]
         if L == "go":
@@ -178,7 +178,9 @@ class Build:
                      py + [str(d / ".gocache")])]
         if L == "goose":
             if goose_mode() == "translated":  # ARM devices: C translated on a laptop
-                return [("cc", [CC, "-O3", str(d / TRANSLATED), "-o", str(out),
+                compat = (["-include", str(ROOT / "scripts" / "android_compat.h")]
+                          if ANDROID else [])  # bionic API 24 has no getentropy
+                return [("cc", [CC, "-O3", *compat, str(d / TRANSLATED), "-o", str(out),
                                 "-lm", "-pthread"], None)]
             c_file = self.bindir / (self.test + ".c")
             return [("translate", [str(goose_bin()), "-o", str(c_file),
