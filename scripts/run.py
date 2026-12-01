@@ -7,7 +7,7 @@ Run from anywhere (it moves to the repo root itself):
 What it does, in order:
   1. builds every test in every language that exists (release flags from config.toml)
   2. checks each program's output against C's; a mismatch is never timed
-  3. times each test x size x language with hyperfine -N (warm-ups / runs from config.toml)
+  3. times each test x size x language with hyperfine (warm-ups / runs from config.toml)
   4. peak memory, 3 runs each (Linux and Android only; ru_maxrss, same as /usr/bin/time -v)
   5. binary sizes (not stripped)
   6. compile time with a clean build before each run (laptops only; skip with --no-compile-time)
@@ -148,8 +148,8 @@ class Build:
         if self.lang == "rust":
             with open(self.dir / "Cargo.toml", "rb") as f:
                 name = tomllib.load(f)["package"]["name"]
-            return self.dir / "target" / "release" / (name + EXE)
-        return self.bindir / (self.test + EXE)
+            return (self.dir / "target" / "release" / (name + EXE)).resolve()
+        return (self.bindir / (self.test + EXE)).resolve()
 
     def steps(self) -> list[tuple[str, list[str], list[str] | None]]:
         """(step name, build command, clean command or None)."""
@@ -196,6 +196,9 @@ class Build:
                 logf.write_text(r.stdout + r.stderr)
                 problem(f"{self.test}/{self.lang}: build failed ({name}), see {logf.name}")
                 return False
+        if not self.binary.exists():
+            problem(f"{self.test}/{self.lang}: build succeeded but binary is missing: {self.binary}")
+            return False
         return True
 
 
@@ -253,15 +256,18 @@ def peak_mem_kb(cmd: list[str], runs: int = 3) -> int | None:
 
 
 def hyperfine(command: str, json_path: Path, cfg: dict, prepare: str | None = None,
-              env: dict | None = None, compile_time: bool = False) -> list[float] | None:
+              env: dict | None = None, compile_time: bool = False,
+              no_shell: bool = False) -> list[float] | None:
     run = cfg["run"]
     if compile_time:
         counts = ["--warmup", str(run.get("compile_warmups", 1)),
                   "--runs", str(run.get("compile_runs", 5))]
     else:
         counts = ["--warmup", str(run["warmups"]), "--min-runs", str(run["min_runs"])]
-    cmd = ["hyperfine", "-N", "--style", "basic", *counts,
+    cmd = ["hyperfine", "--style", "basic", *counts,
            "--export-json", native(json_path)]
+    if no_shell:
+        cmd.insert(1, "-N")
     if prepare:
         cmd += ["--prepare", prepare]
     cmd.append(command)
@@ -385,7 +391,12 @@ def main() -> int:
         print("hyperfine not found on PATH")
         return 1
     hv = subprocess.run(["hyperfine", "--version"], capture_output=True, text=True).stdout
+    help_text = subprocess.run(["hyperfine", "--help"], capture_output=True,
+                               text=True).stdout
+    no_shell = "-N" in help_text
     log(f"device={a.device} os={OS_NAME} threads={a.threads} sizes={sizes} {hv.strip()}")
+    if not no_shell:
+        log("hyperfine lacks -N; using its default shell (upgrade to 1.13+ for direct execution)")
 
     raw = ROOT / "results" / "raw"
     jdir = raw / a.device / "json"
@@ -453,13 +464,18 @@ def main() -> int:
                 if not checked.get((test, size, lang)):
                     continue
                 b = built[(test, lang)]
-                run_cmd = pin + [str(b.binary)] + args
+                binary = b.binary.resolve()
+                if not binary.exists():
+                    problem(f"{test}/{lang} {size}: binary is missing, not timed: {binary}")
+                    continue
+                run_cmd = pin + [str(binary)] + args
                 done += 1
                 if a.cooldown:
                     time.sleep(a.cooldown)
                 log(f"[{done}/{todo}] time {test}/{lang} {size} {' '.join(args)}")
                 times = hyperfine(cmdline(run_cmd),
-                                  jdir / f"{lang}_{test}_{size}.json", cfg)
+                                  jdir / f"{lang}_{test}_{size}.json", cfg,
+                                  no_shell=no_shell)
                 if times is None:
                     problem(f"{test}/{lang} {size}: hyperfine failed")
                     continue
@@ -477,7 +493,11 @@ def main() -> int:
 
     # ---- 5. binary sizes
     for (test, lang), b in built.items():
-        size_rows.append([lang, test, a.device, OS_NAME, b.binary.stat().st_size])
+        binary = b.binary.resolve()
+        if not binary.exists():
+            problem(f"{test}/{lang}: binary is missing, size not recorded: {binary}")
+            continue
+        size_rows.append([lang, test, a.device, OS_NAME, binary.stat().st_size])
 
     # ---- 6. compile time
     fallback: set = set()
@@ -488,7 +508,7 @@ def main() -> int:
                 timer = "hyperfine"
                 times = hyperfine(cmdline(cmd), jdir / f"compile_{lang}_{test}_{step}.json",
                                   cfg, prepare=cmdline(clean) if clean else None, env=b.env,
-                                  compile_time=True)
+                                  compile_time=True, no_shell=no_shell)
                 if times is None:
                     log(f"retrying {test}/{lang} ({step}) timed by run.py instead")
                     timer = "run.py"
