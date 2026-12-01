@@ -22,7 +22,7 @@ const Map = struct {
     bits: u6,
 
     fn init(gpa: Allocator, bits: u6) !Map {
-        const cap = @as(usize, 1) << bits;
+        const cap = @as(usize, 1) << @intCast(bits);
         const keys = try gpa.alloc(u64, cap);
         @memset(keys, 0);
         const values = try gpa.alloc(u64, cap);
@@ -81,7 +81,7 @@ pub fn main(init: std.process.Init) !void {
     const gpa = init.gpa;
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     if (args.len < 2) std.process.fatal("usage: hashmap <n>", .{});
-    const n = try std.fmt.parseInt(u64, args[1], 10);
+    const n = try std.fmt.parseInt(usize, args[1], 10); // a count: usize also on 32-bit ARM
 
     const inserted = try gpa.alloc(u64, n);
     defer gpa.free(inserted);
