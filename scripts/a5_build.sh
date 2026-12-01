@@ -110,6 +110,27 @@ fi
 rm -rf "$OUT/hf.tgz" "$OUT/$hf"
 
 cp config.toml "$OUT/"
+cp scripts/a5_run.sh "$OUT/"
+# What the phone runs: one line per test and size (sizes from config.toml).
+# A5_SIZES=small,medium,large scripts/a5_build.sh   to try large too (1 GB RAM!)
+if ! python3 - "${A5_SIZES:-small,medium}" > "$OUT/plan.txt" <<'EOF'
+import sys
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
+cfg = tomllib.load(open("config.toml", "rb"))
+print("startup - ")
+for t in ["nbody", "sort", "binary_trees", "hashmap", "mandelbrot"]:
+    for s in sys.argv[1].split(","):
+        n = cfg["sizes"][t][s]
+        print(t, s, f"{n} 4" if t == "mandelbrot" else n)   # A5: 4 cores
+print(f"WARMUPS={cfg['run']['warmups']}\nMIN_RUNS={cfg['run']['min_runs']}\nCOOLDOWN=30",
+      file=open("build/a5/run.conf", "w"))
+EOF
+then
+  fails+=(plan); say "FAIL  plan.txt (python3 with tomllib or python3-tomli needed)"
+fi
 {
   echo "A5 Ready bundle built $(date '+%Y-%m-%d %H:%M') on $(uname -n)"
   echo "C / C++ / Goose: $CC_NAME, flags: -O3 ${CC[*]:1}"
@@ -120,6 +141,7 @@ cp config.toml "$OUT/"
   echo "Goose: tests/*/goose/translated.c, compiled with the C compiler above,"
   echo "       -DGS_STACK_RESERVE=$GOOSE_RESERVE (256 MB per data stack instead of 2 GB: 32-bit address space)"
   echo "Binaries are not stripped (same as every other device)."
+  echo "Sizes: ${A5_SIZES:-small,medium}; Mandelbrot 4 threads; 30 s pause."
 } > "$OUT/build-info.txt"
 
 say ""
