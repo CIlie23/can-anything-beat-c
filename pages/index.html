@@ -4,6 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=\, initial-scale=1.0">
 	<link rel="stylesheet" href="styles.css">
+	<link rel="icon" type="image/x-icon" href="images/favicon.ico">
 	<script src="script.js"></script>
 	<title>Can anything beat C?</title>
 </head>
@@ -40,7 +41,7 @@
         <!-- Section 1-->
     <h1 id="First_Point_Header">How it all started</h1>
     <p>Like all good projects do, it started from two people talking, my friend Iulian and I wanted to participate
-        to the Student Communication Session hosted by the Romanian-American University, and we were looking for project
+        at the Student Communication Session hosted by the Romanian-American University, and we were looking for project
         ideas. Since the domain we chose to study is almost endless, we of course, had plenty of things we could talk
         about.
     </p>
@@ -64,7 +65,7 @@
     <h3>The replacements</h3>
     <p>As mentioned in the section above, there have been a lot of languages who tried to replace C over the years. Some examples are
         Ada (1980s), D(2001), Java(1995), C#(2000), Go(2009), Rust(2010), Zig(2015) or more recently, Goose(2026) with the author claiming
-        that the laguage is <i><a href="https://aardappel.github.io/goose/index.html">"Faster than C++ and than safe Rust, while memory safe."</a></i> So with so many examples
+        that the laguage is <q><a href="https://aardappel.github.io/goose/index.html">Faster than C++ and than safe Rust, while memory safe.</a></q> So with so many examples
         the following question stands, are they as fast as C?
     </p>
     <p>And thus the idea of benchmarking those languages came to us.</p>
@@ -78,77 +79,81 @@
     <h2>The Benchmark Devices</h2>
     <p>We wanted to be as diverse as possible when it comes to devices, as well as operating systems! So with that being said, here's what we
         chose to benchmark on:</p>
+
     <div>
+        <h2>Ilie's Devices</h2>
         <h3>Arduino UNO Q</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS:</li>
-                    <li>CPU:</li>
-                    <li>CPU cache:</li>
-                    <li>RAM:</li>
+                    <li>OS: Debian Linux</li>
+                    <li>CPU: Quad-core Arm® Cortex®-A53 @ 2.0 GHz</li>
+                    <li>CPU cache: -</li>
+                    <li>RAM: 2GB LPDDR4</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstore-usa.arduino.cc%2Fcdn%2Fshop%2Ffiles%2FABX00162_00.default_934x700.jpg%3Fv%3D1759218144&f=1&nofb=1&ipt=d34abaf6fe3145198805805f7e8265df04a469210f9e07fa9ed8e4dd667557ec&ipo=images" alt="Picture of Arduino UnoQ"/>
             </div>
         </div>
 
         <strong>Why?</strong>
-        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+        <p>It is a development board similar to the Raspberry PI.</p>
         <br>
-        <h3>Alview A5-Ready</h3>
+        <h3>Allview A5-Ready</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS:</li>
-                    <li>CPU:</li>
-                    <li>CPU cache:</li>
-                    <li>RAM:</li>
+                    <li>OS: Android™ 6.0, Marshmallow</li>
+                    <li>CPU: Quad Core, 1,3 GHz</li>
+                    <li>CPU cache: -</li>
+                    <li>RAM: 1GB</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fp1.akcdn.net%2Ffull%2F397870416.allview-a5-ready.jpg&f=1&nofb=1&ipt=6c4f993789b810b10c7cdefb3d2c3d461f4ef3f6a1b9b97fb286e34d0eaa0561&ipo=images" alt="Picture of Arduino UnoQ"/>
             </div>
         </div>
         <br>
         <strong>Why?</strong>
-        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+        <p>It is probably the weakest of the devices, we chose it because we wanted to verify how do the languages perform on a 32bit mobile cpu.</p>
 
-        <h3>Linux Mint personal machine (Intel)</h3>
+        <h3>Linux Mint 21 personal machine (Intel)</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS:</li>
-                    <li>CPU:</li>
+                    <li>OS: Linux Mint 21</li>
+                    <li>CPU: i3 something</li>
                     <li>CPU cache:</li>
-                    <li>RAM:</li>
+                    <li>RAM:16GB DDR4</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.freebiesupply.com%2Flogos%2Flarge%2F2x%2Flinux-mint-logo-png-transparent.png&f=1&nofb=1&ipt=a2828eb0da279f2fc519f6c64dd2628e4cff3df3f1cad3f676efacd64ae7701a&ipo=images" alt="Picture of Arduino UnoQ"/>
             </div>
         </div>
 
         <strong>Why?</strong>
-        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+        <p>It is my personal linux desktop where I do my day to day work and relaxation. It was expected for the languages to run because the hardware is
+            somewhat modern, and that's exactly why I chose to benchmark on it.</p>
 
-        <h3>Windows personal machine (AMD)</h3>
+        <h2>Iulian's Devices</h2>
+        <h3>Windows 11 personal machine (AMD)</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS:</li>
-                    <li>CPU:</li>
-                    <li>CPU cache:</li>
-                    <li>RAM:</li>
+                    <li>OS: Windows 11</li>
+                    <li>CPU: Ryzen something</li>
+                    <li>CPU cache: - </li>
+                    <li>RAM: 22GB DDR4</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpreview.redd.it%2Fwindows-11-logo-in-svg-format-v0-sudz5o3s1vn91.png%3Fwidth%3D640%26crop%3Dsmart%26auto%3Dwebp%26s%3D3d0f6a0ac06378c33b5507e12ee380cb0af654dc&f=1&nofb=1&ipt=0455160604280be5d0a3a5e56062055a1a5cf59e2a4aa9ebf59c07fd3d290de1&ipo=images" alt="Picture of Arduino UnoQ"/>
             </div>
         </div>
 
@@ -160,21 +165,21 @@
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS:</li>
-                    <li>CPU:</li>
+                    <li>OS: OxygenOS 15</li>
+                    <li>CPU: Octa-core (1x2.8 GHz Cortex-X4 & 4x2.6 GHz Cortex-A720 & 3x1.9 GHz Cortex-A520)</li>
                     <li>CPU cache:</li>
-                    <li>RAM:</li>
+                    <li>RAM: 8GB RAM</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg-prd-pim.poorvika.com%2Fproduct%2FOneplus-nord-ce4-5g-dark-chrome-256gb-8gb-ram-Front-Back-View.png&f=1&nofb=1&ipt=9ae1bb390a92c347cccce9e69701206e425b9fd6a5c86bd5f71b604dedf4abe7&ipo=images" alt="Picture of Arduino UnoQ"/>
             </div>
         </div>
 
         <strong>Why?</strong>
         <p>Cause it's a wee lil baby and it's cute and awesome.</p>
 
-        <h3>Linux Mint through USB (AMD)</h3>
+        <h3>Linux Mint 22 through USB (AMD)</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
@@ -186,7 +191,7 @@
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.freebiesupply.com%2Flogos%2Flarge%2F2x%2Flinux-mint-logo-png-transparent.png&f=1&nofb=1&ipt=a2828eb0da279f2fc519f6c64dd2628e4cff3df3f1cad3f676efacd64ae7701a&ipo=images" alt="Picture of Arduino UnoQ"/>
             </div>
         </div>
 
@@ -199,6 +204,13 @@
     <h3>Name</h3>
     <strong>Why?</strong>
     <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+
+            <!-- Section 5-->
+    <h1>The results</h1>
+            <!-- Section 6-->
+    <h1>Hurdles</h1>
+            <!-- Section 7-->
+    <h1>In conclusion</h1>
   </div>
 </body>
 </html>
