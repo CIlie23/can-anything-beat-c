@@ -1,3 +1,49 @@
-h1{
-  color: Red;
+@font-face {
+  font-family: Pixeloid;
+  src: url(pixeloid.sans-bold.woff2);
+}
+
+body{
+  font-family: Helvetica
+}
+
+h1, h2, h3{
+  font-family: Pixeloid, sans-serif;
+}
+
+.content {
+  max-width: 600px;
+  margin: auto;
+}
+
+.box{
+    display: flex;
+    flex-direction: row;
+    /*text-align: center;*/
+    gap: 10px;
+}
+
+#toc_container {
+    display: table;
+    font-size: 95%;
+    width: auto;
+}
+
+.toc_title {
+    font-family: Pixeloid, sans-serif;
+}
+
+#toc_container li, #toc_container ul, #toc_container ul li{
+    list-style: outside none none !important;
+}
+
+.content_picture{
+    display: flex;
+    align-content: center;
+    justify-content: space-between;
+}
+
+.small_picture{
+    width:150px;
+    height:150px;
 }

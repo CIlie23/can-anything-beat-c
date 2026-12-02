@@ -5,9 +5,200 @@
 	<meta name="viewport" content="width=\, initial-scale=1.0">
 	<link rel="stylesheet" href="styles.css">
 	<script src="script.js"></script>
-	<title>Document</title>
+	<title>Can anything beat C?</title>
 </head>
 <body>
-    <h1>Hello world!</h1>
+  <div class="content">
+    <h1>Can anything beat C?</h1>
+    <i>Last Updated: 02.11.2026</i>
+    <br>
+    <div class="box">
+        <h1>
+            !
+        </h1>
+        <div>
+            <p><Strong>Before you read!</Strong> This benchmark has been done by two students: CHEOSEAUA Iulian-Garbiel and Cocirta Ilie-Ioan.
+                Don't treat everything you read as a fact, this was our own independent research and there's a low but never
+                zero chance that we <i>might</i> have gotten some stuff wrong! Enjoy reading!</p>
+        </div>
+    </div>
+    <br>
+    <div id="toc_container">
+        <p class="toc_title">Contents</p>
+        <ul class="toc_list">
+            <li><a href="#First_Point_Header">1 How it all started</a>
+                <ul>
+                    <li><a href="#First_Sub_Point_1">1.1 Why replace C/C++ ?</a></li>
+                    <li><a href="#First_Sub_Point_2">1.2 First Sub Point 2</a></li>
+              </ul>
+            </li>
+            <li><a href="#Second_Point_Header">2 Second Point Header</a></li>
+            <li><a href="#Third_Point_Header">3 Third Point Header</a></li>
+        </ul>
+    </div>
+    <br>
+        <!-- Section 1-->
+    <h1 id="First_Point_Header">How it all started</h1>
+    <p>Like all good projects do, it started from two people talking, my friend Iulian and I wanted to participate
+        to the Student Communication Session hosted by the Romanian-American University, and we were looking for project
+        ideas. Since the domain we chose to study is almost endless, we of course, had plenty of things we could talk
+        about.
+    </p>
+    <p>
+        After a while, I remembered a topic I was interested about, that being all the languages who have appeared with the
+        scope of replacing the C/C++ languages, those mainly being Rust, Go and the less popular Zig.
+    </p>
+        <!-- Section 2-->
+    <h2 id="#First_Sub_Point_1">Why replace C/C++ ?</h2>
+    <p>According to multiple sources:</p>
+    <p>People are attempting to replace C and C++ primarily to address memory safety vulnerabilities, which account for 70% of security
+        flaws in memory-unsafe languages. Organizations like the US CISA and FBI actively encourage abandoning these languages for new critical
+        infrastructure projects in favor of safer alternatives like Rust, Go, or Java to prevent exploits like buffer overflows.</p>
+        <p>I am not going to start talking about all the vulnerabilities C has, mostly because I don't want to get my facts wrong,
+            and because it is not in the scope of this project,but do check out the following sources for more informations:</p>
+        <ul>
+            <li>source 1</li>
+            <li>source 1</li>
+        </ul>
+    <!-- Section 3-->
+    <h3>The replacements</h3>
+    <p>As mentioned in the section above, there have been a lot of languages who tried to replace C over the years. Some examples are
+        Ada (1980s), D(2001), Java(1995), C#(2000), Go(2009), Rust(2010), Zig(2015) or more recently, Goose(2026) with the author claiming
+        that the laguage is <i><a href="https://aardappel.github.io/goose/index.html">"Faster than C++ and than safe Rust, while memory safe."</a></i> So with so many examples
+        the following question stands, are they as fast as C?
+    </p>
+    <p>And thus the idea of benchmarking those languages came to us.</p>
+            <!-- Section 3-->
+    <h1>The Planning Phase</h1>
+    <p>Like I mentioned above, we wanted to benchmark these programming languages, ON different devices! Why's that? Because C/C++ are part of
+        a lot of codebases and are the base of many operating systems and components that make today's devices work. Tomorrow's devices aren't
+       spared from C either, because C (along with Assembly) is still largely used in embedded programming.</p>
+    <p>So we could say that, a language worth replacing C, should be able to run on all kinds of devices.</p>
+
+    <h2>The Benchmark Devices</h2>
+    <p>We wanted to be as diverse as possible when it comes to devices, as well as operating systems! So with that being said, here's what we
+        chose to benchmark on:</p>
+    <div>
+        <h3>Arduino UNO Q</h3>
+        <div class="content_picture">
+            <div>
+                <strong>Specs:</strong>
+                <ul>
+                    <li>OS:</li>
+                    <li>CPU:</li>
+                    <li>CPU cache:</li>
+                    <li>RAM:</li>
+                </ul>
+            </div>
+            <div>
+                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+            </div>
+        </div>
+
+        <strong>Why?</strong>
+        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+        <br>
+        <h3>Alview A5-Ready</h3>
+        <div class="content_picture">
+            <div>
+                <strong>Specs:</strong>
+                <ul>
+                    <li>OS:</li>
+                    <li>CPU:</li>
+                    <li>CPU cache:</li>
+                    <li>RAM:</li>
+                </ul>
+            </div>
+            <div>
+                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+            </div>
+        </div>
+        <br>
+        <strong>Why?</strong>
+        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+
+        <h3>Linux Mint personal machine (Intel)</h3>
+        <div class="content_picture">
+            <div>
+                <strong>Specs:</strong>
+                <ul>
+                    <li>OS:</li>
+                    <li>CPU:</li>
+                    <li>CPU cache:</li>
+                    <li>RAM:</li>
+                </ul>
+            </div>
+            <div>
+                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+            </div>
+        </div>
+
+        <strong>Why?</strong>
+        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+
+        <h3>Windows personal machine (AMD)</h3>
+        <div class="content_picture">
+            <div>
+                <strong>Specs:</strong>
+                <ul>
+                    <li>OS:</li>
+                    <li>CPU:</li>
+                    <li>CPU cache:</li>
+                    <li>RAM:</li>
+                </ul>
+            </div>
+            <div>
+                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+            </div>
+        </div>
+
+        <strong>Why?</strong>
+        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+
+        <h3>OnePlus Nord4</h3>
+        <div class="content_picture">
+            <div>
+                <strong>Specs:</strong>
+                <ul>
+                    <li>OS:</li>
+                    <li>CPU:</li>
+                    <li>CPU cache:</li>
+                    <li>RAM:</li>
+                </ul>
+            </div>
+            <div>
+                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+            </div>
+        </div>
+
+        <strong>Why?</strong>
+        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+
+        <h3>Linux Mint through USB (AMD)</h3>
+        <div class="content_picture">
+            <div>
+                <strong>Specs:</strong>
+                <ul>
+                    <li>OS:</li>
+                    <li>CPU:</li>
+                    <li>CPU cache:</li>
+                    <li>RAM:</li>
+                </ul>
+            </div>
+            <div>
+                <img class="small_picture" src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Picture of Arduino UnoQ"/>
+            </div>
+        </div>
+
+        <strong>Why?</strong>
+        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+
+    </div>
+            <!-- Section 4-->
+    <h2>The Algorithms</h2>
+    <h3>Name</h3>
+    <strong>Why?</strong>
+    <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+  </div>
 </body>
 </html>
