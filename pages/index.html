@@ -18,7 +18,8 @@
             !
         </h1>
         <div>
-            <p><Strong>Before you read!</Strong> This benchmark has been done by two students: CHEOSEAUA Iulian-Garbiel and Cocirta Ilie-Ioan.
+            <p><Strong>Before you read!</Strong> This benchmark has been done by two students: <span class="dudu_font">CHEOSEAUA Iulian-Garbiel</span>
+                and <span class="ilie_font">Cocirta Ilie-Ioan</span> .
                 Don't treat everything you read as a fact, this was our own independent research and there's a low but never
                 zero chance that we <i>might</i> have gotten some stuff wrong! Enjoy reading!</p>
         </div>
@@ -40,7 +41,7 @@
     <br>
         <!-- Section 1-->
     <h1 id="First_Point_Header">How it all started</h1>
-    <p>Like all good projects do, it started from two people talking, my friend Iulian and I wanted to participate
+    <p>Like all good projects do, it started from two people talking, my friend <span class="dudu_font">Iulian</span> and I wanted to participate
         at the Student Communication Session hosted by the Romanian-American University, and we were looking for project
         ideas. Since the domain we chose to study is almost endless, we of course, had plenty of things we could talk
         about.
@@ -76,12 +77,43 @@
        spared from C either, because C (along with Assembly) is still largely used in embedded programming.</p>
     <p>So we could say that, a language worth replacing C, should be able to run on all kinds of devices.</p>
 
+    <h2>How & Why we picked the languages</h2>
+    <p>We picked the languages based on the way they handle computer memory. C is the base programming language that we compare the others with.</p>
+    <table>
+        <caption class="source"><i>Table 4.1 Student Details</i></caption>
+        <tr>
+            <th>Language</th>
+            <th>Role</th>
+            <th>Memory Handling</th>
+            <th>Compilation</th>
+        </tr>
+        <tr>
+            <td>text</td>
+            <td>text</td>
+            <td>text</td>
+            <td>text</td>
+        </tr>
+        <tr>
+            <td>text2</td>
+            <td>text2</td>
+            <td>text2</td>
+            <td>text2</td>
+        </tr>
+        <tr>
+            <td>text3</td>
+            <td>text3</td>
+            <td>text3</td>
+            <td>text3</td>
+        </tr>
+    </table>
+
+
     <h2>The Benchmark Devices</h2>
     <p>We wanted to be as diverse as possible when it comes to devices, as well as operating systems! So with that being said, here's what we
         chose to benchmark on:</p>
 
     <div>
-        <h2>Ilie's Devices</h2>
+        <h2 class="ilie_font">Ilie's Devices</h2>
         <h3>Arduino UNO Q</h3>
         <div class="content_picture">
             <div>
@@ -125,8 +157,8 @@
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS: Linux Mint 21</li>
-                    <li>CPU: i3 something</li>
+                    <li>OS: Linux Mint 21.3</li>
+                    <li>CPU: Intel Core i3-12100</li>
                     <li>CPU cache:</li>
                     <li>RAM:16GB DDR4</li>
                 </ul>
@@ -140,14 +172,14 @@
         <p>It is my personal linux desktop where I do my day to day work and relaxation. It was expected for the languages to run because the hardware is
             somewhat modern, and that's exactly why I chose to benchmark on it.</p>
 
-        <h2>Iulian's Devices</h2>
+        <h2 class="dudu_font">Iulian's Devices</h2>
         <h3>Windows 11 personal machine (AMD)</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
                     <li>OS: Windows 11</li>
-                    <li>CPU: Ryzen something</li>
+                    <li>CPU: AMD Ryzen 7 4800H</li>
                     <li>CPU cache: - </li>
                     <li>RAM: 22GB DDR4</li>
                 </ul>
@@ -201,7 +233,26 @@
     </div>
             <!-- Section 4-->
     <h2>The Algorithms</h2>
-    <h3>Name</h3>
+    <p>We ran this and this in this order</p>
+
+    <h3>Startup</h3>
+    <strong>Why?</strong>
+    <p>Funny enough, we start with a test that isn't really an algorithm: it runs an empty program in each language and measures
+        how long it takes to launch. Since the program does no meaningful work, the result mostly reflects process startup and runtime initialization.</p>
+
+    <h3>N-Body</h3>
+    <strong>Why?</strong>
+
+    <h3>Sort</h3>
+    <strong>Why?</strong>
+
+    <h3><a href="https://byte-sized-algorithms.vercel.app/#/binary-trees/1">Binary Trees</a></h3>
+    <strong>Why?</strong>
+
+    <h3>Hashmap</h3>
+    <strong>Why?</strong>
+
+    <h3>Mandelbrot</h3>
     <strong>Why?</strong>
     <p>Cause it's a wee lil baby and it's cute and awesome.</p>
 

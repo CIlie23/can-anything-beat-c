@@ -3,8 +3,34 @@
   src: url(pixeloid.sans-bold.woff2);
 }
 
+@font-face {
+  font-family: RetroFloral;
+  src: url(Retro\ Floral.woff2);
+}
+
+@font-face {
+  font-family: 'comici';
+  src: url(COMIC.woff);
+}
+
+#preview-render {
+  font-family: 'comici', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 32px;
+  color: #373c44;
+}
+
 body{
   font-family: Helvetica
+}
+
+.dudu_font{
+  font-family: RetroFloral;
+  color: orange;
+}
+
+.ilie_font{
+    font-family: 'comici';
+    color: purple;
 }
 
 h1, h2, h3{
@@ -46,4 +72,24 @@ h1, h2, h3{
 .small_picture{
     width:150px;
     height:150px;
+}
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+
+.source {
+    caption-side: bottom;
 }
