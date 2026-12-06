@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=\, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="styles.css">
 	<link rel="icon" type="image/x-icon" href="images/favicon.ico">
-	<script src="script.js"></script>
+	<script src="scripts.js"></script>
 	<title>Can anything beat C?</title>
 </head>
 <body>
   <div class="content">
     <h1>Can anything beat C?</h1>
-    <i>Last Updated: 02.11.2026</i>
+    <i>Last Updated: 06.12.2026</i>
     <br>
     <div class="box">
         <h1>
             !
         </h1>
         <div>
-            <p><Strong>Before you read!</Strong> This benchmark has been done by two students: <span class="dudu_font">CHEOSEAUA Iulian-Garbiel</span>
+            <p><Strong>Before you read!</Strong> This benchmark has been done by two students: <span class="dudu_font">CHEOSEAUA Iulian-Gabriel</span>
                 and <span class="ilie_font">Cocirta Ilie-Ioan</span> .
                 Don't treat everything you read as a fact, this was our own independent research and there's a low but never
                 zero chance that we <i>might</i> have gotten some stuff wrong! Enjoy reading!</p>
@@ -28,19 +28,29 @@
     <div id="toc_container">
         <p class="toc_title">Contents</p>
         <ul class="toc_list">
-            <li><a href="#First_Point_Header">1 How it all started</a>
+            <li><a href="#how_it_started">1 How it all started</a>
                 <ul>
-                    <li><a href="#First_Sub_Point_1">1.1 Why replace C/C++ ?</a></li>
-                    <li><a href="#First_Sub_Point_2">1.2 First Sub Point 2</a></li>
-              </ul>
+                    <li><a href="#why_replace">1.1 Why replace C/C++ ?</a></li>
+                    <li><a href="#replacements">1.2 The replacements</a></li>
+                </ul>
             </li>
-            <li><a href="#Second_Point_Header">2 Second Point Header</a></li>
-            <li><a href="#Third_Point_Header">3 Third Point Header</a></li>
+            <li><a href="#planning">2 The Planning Phase</a>
+                <ul>
+                    <li><a href="#languages">2.1 How &amp; Why we picked the languages</a></li>
+                    <li><a href="#devices">2.2 The Benchmark Devices</a></li>
+                    <li><a href="#algorithms">2.3 The Algorithms</a></li>
+                </ul>
+            </li>
+            <li><a href="#how_it_works">3 How does the benchmark work?</a></li>
+            <li><a href="#results">4 The results</a></li>
+            <li><a href="#hurdles">5 Hurdles</a></li>
+            <li><a href="#limitations">6 Limitations</a></li>
+            <li><a href="#conclusion">7 In conclusion</a></li>
         </ul>
     </div>
     <br>
         <!-- Section 1-->
-    <h1 id="First_Point_Header">How it all started</h1>
+    <h1 id="how_it_started">How it all started</h1>
     <p>Like all good projects do, it started from two people talking, my friend <span class="dudu_font">Iulian</span> and I wanted to participate
         at the Student Communication Session hosted by the Romanian-American University, and we were looking for project
         ideas. Since the domain we chose to study is almost endless, we of course, had plenty of things we could talk
@@ -51,19 +61,22 @@
         scope of replacing the C/C++ languages, those mainly being Rust, Go and the less popular Zig.
     </p>
         <!-- Section 2-->
-    <h2 id="#First_Sub_Point_1">Why replace C/C++ ?</h2>
+    <h2 id="why_replace">Why replace C/C++ ?</h2>
     <p>According to multiple sources:</p>
-    <p>People are attempting to replace C and C++ primarily to address memory safety vulnerabilities, which account for 70% of security
-        flaws in memory-unsafe languages. Organizations like the US CISA and FBI actively encourage abandoning these languages for new critical
+    <p>People are attempting to replace C and C++ primarily to address memory safety vulnerabilities: about 70% of the vulnerabilities Microsoft
+        assigns a CVE each year are memory safety issues, caused mainly by bugs in C and C++ code. Organizations like the US CISA and FBI actively encourage abandoning these languages for new critical
         infrastructure projects in favor of safer alternatives like Rust, Go, or Java to prevent exploits like buffer overflows.</p>
         <p>I am not going to start talking about all the vulnerabilities C has, mostly because I don't want to get my facts wrong,
             and because it is not in the scope of this project,but do check out the following sources for more informations:</p>
         <ul>
-            <li>source 1</li>
-            <li>source 1</li>
+            <li><a href="https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code">Microsoft Security Response Center (2019): "A proactive approach to more secure code"</a></li>
+            <li><a href="https://www.chromium.org/Home/chromium-security/memory-safety">The Chromium Projects (Google): "Memory safety</a></li>
+            <li><a href="https://bidenwhitehouse.archives.gov/oncd/briefing-room/2024/02/26/press-release-technical-report">White House ONCD (2024): "Back to the Building Blocks: A Path Toward Secure and Measurable Software"</a></li>
+            <li><a href="https://www.cisa.gov/resources-tools/resources/product-security-bad-practices">CISA & FBI (2024, updated January 2025): "Product Security Bad Practices"</a></li>
         </ul>
+    <p><strong>Note!</strong> None of this is mandatory, do what you wish with your code.</p>
     <!-- Section 3-->
-    <h3>The replacements</h3>
+    <h3 id="replacements">The replacements</h3>
     <p>As mentioned in the section above, there have been a lot of languages who tried to replace C over the years. Some examples are
         Ada (1980s), D(2001), Java(1995), C#(2000), Go(2009), Rust(2010), Zig(2015) or more recently, Goose(2026) with the author claiming
         that the laguage is <q><a href="https://aardappel.github.io/goose/index.html">Faster than C++ and than safe Rust, while memory safe.</a></q> So with so many examples
@@ -71,45 +84,59 @@
     </p>
     <p>And thus the idea of benchmarking those languages came to us.</p>
             <!-- Section 3-->
-    <h1>The Planning Phase</h1>
+    <h1 id="planning">The Planning Phase</h1>
     <p>Like I mentioned above, we wanted to benchmark these programming languages, ON different devices! Why's that? Because C/C++ are part of
         a lot of codebases and are the base of many operating systems and components that make today's devices work. Tomorrow's devices aren't
        spared from C either, because C (along with Assembly) is still largely used in embedded programming.</p>
     <p>So we could say that, a language worth replacing C, should be able to run on all kinds of devices.</p>
 
-    <h2>How & Why we picked the languages</h2>
+    <h2 id="languages">How & Why we picked the languages</h2>
     <p>We picked the languages based on the way they handle computer memory. C is the base programming language that we compare the others with.</p>
+
     <table>
-        <caption class="source"><i>Table 4.1 Student Details</i></caption>
+        <caption class="source"><i>Table 1. List of benchmarked languages</i></caption>
         <tr>
             <th>Language</th>
-            <th>Role</th>
+            <th>Role in study</th>
             <th>Memory Handling</th>
-            <th>Compilation</th>
         </tr>
         <tr>
-            <td>text</td>
-            <td>text</td>
-            <td>text</td>
-            <td>text</td>
+            <td>C</td>
+            <td>Base lang we use to compare the others with.</td>
+            <td>Manages memory manually.</td>
         </tr>
         <tr>
-            <td>text2</td>
-            <td>text2</td>
-            <td>text2</td>
-            <td>text2</td>
+            <td>C++</td>
+            <td>Widely accepted standard.</td>
+            <td>Manages memory manually, but with RAII</td>
+        </tr>
+        <!--We'll have to explain this -->
+        <tr>
+            <td>Rust</td>
+            <td>Safe alternative to C/C++</td>
+            <td>Rust won't let you compile if your code breaks ownership rules.</td>
         </tr>
         <tr>
-            <td>text3</td>
-            <td>text3</td>
-            <td>text3</td>
-            <td>text3</td>
+            <td>Zig</td>
+            <td>Simple alternative to C/C++</td>
+            <td>Manages memory manually, makes you say which allocator you're using.</td>
+        </tr>
+        <tr>
+            <td>Go</td>
+            <td>Reference point for garbage collector.</td>
+            <td>Garbage collector cleans up memory automatically when stuffs not used.</td>
+        </tr>
+        <tr>
+            <td>Goose</td>
+            <td>We try to validate the claims of it's performance.</td>
+            <td>Cleanup is just "this block ended, throw its data away," which is very cheap.</td>
         </tr>
     </table>
 
 
-    <h2>The Benchmark Devices</h2>
-    <p>We wanted to be as diverse as possible when it comes to devices, as well as operating systems! So with that being said, here's what we
+    <h2 id="devices">The Benchmark Devices</h2>
+    <p>When it came to benchmarking, we wanted to be as diverse as possible with the devices we used (their specs, and their operating systems) because in
+       real life scenarios, code needs to run on different machines with all sorts of quirks and gizmos. So with that being said, here's what we
         chose to benchmark on:</p>
 
     <div>
@@ -121,7 +148,6 @@
                 <ul>
                     <li>OS: Debian Linux</li>
                     <li>CPU: Quad-core Arm® Cortex®-A53 @ 2.0 GHz</li>
-                    <li>CPU cache: -</li>
                     <li>RAM: 2GB LPDDR4</li>
                 </ul>
             </div>
@@ -131,7 +157,8 @@
         </div>
 
         <strong>Why?</strong>
-        <p>It is a development board similar to the Raspberry PI.</p>
+        <p>It is a development board similar to the Raspberry PI. For embedded programming, boards such as this one are used, plus it is the smallest device we found
+            that we could benchmark on that came with linux installed.</p>
         <br>
         <h3>Allview A5-Ready</h3>
         <div class="content_picture">
@@ -140,38 +167,37 @@
                 <ul>
                     <li>OS: Android™ 6.0, Marshmallow</li>
                     <li>CPU: Quad Core, 1,3 GHz</li>
-                    <li>CPU cache: -</li>
                     <li>RAM: 1GB</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fp1.akcdn.net%2Ffull%2F397870416.allview-a5-ready.jpg&f=1&nofb=1&ipt=6c4f993789b810b10c7cdefb3d2c3d461f4ef3f6a1b9b97fb286e34d0eaa0561&ipo=images" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fp1.akcdn.net%2Ffull%2F397870416.allview-a5-ready.jpg&f=1&nofb=1&ipt=6c4f993789b810b10c7cdefb3d2c3d461f4ef3f6a1b9b97fb286e34d0eaa0561&ipo=images" alt="Picture of Allview A5 Ready"/>
             </div>
         </div>
         <br>
         <strong>Why?</strong>
-        <p>It is probably the weakest of the devices, we chose it because we wanted to verify how do the languages perform on a 32bit mobile cpu.</p>
-
+        <p>It is the weakest of the devices, we chose it because we wanted to verify how do the languages perform on a 32bit mobile cpu.</p>
+        <br>
         <h3>Linux Mint 21 personal machine (Intel)</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS: Linux Mint 21.3</li>
+                    <li>OS: Linux Mint 21.3 x86_64</li>
                     <li>CPU: Intel Core i3-12100</li>
-                    <li>CPU cache:</li>
                     <li>RAM:16GB DDR4</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.freebiesupply.com%2Flogos%2Flarge%2F2x%2Flinux-mint-logo-png-transparent.png&f=1&nofb=1&ipt=a2828eb0da279f2fc519f6c64dd2628e4cff3df3f1cad3f676efacd64ae7701a&ipo=images" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.freebiesupply.com%2Flogos%2Flarge%2F2x%2Flinux-mint-logo-png-transparent.png&f=1&nofb=1&ipt=a2828eb0da279f2fc519f6c64dd2628e4cff3df3f1cad3f676efacd64ae7701a&ipo=images" alt="Linux Mint logo"/>
             </div>
         </div>
 
         <strong>Why?</strong>
         <p>It is my personal linux desktop where I do my day to day work and relaxation. It was expected for the languages to run because the hardware is
-            somewhat modern, and that's exactly why I chose to benchmark on it.</p>
-
+            somewhat modern, and that's exactly why I chose to benchmark on it. Plus it is a different brand of processor (Intel instead of AMD) and an older
+            gcc compiler.</p>
+        <br>
         <h2 class="dudu_font">Iulian's Devices</h2>
         <h3>Windows 11 personal machine (AMD)</h3>
         <div class="content_picture">
@@ -180,88 +206,268 @@
                 <ul>
                     <li>OS: Windows 11</li>
                     <li>CPU: AMD Ryzen 7 4800H</li>
-                    <li>CPU cache: - </li>
-                    <li>RAM: 22GB DDR4</li>
+                    <li>RAM: 24GB DDR4</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpreview.redd.it%2Fwindows-11-logo-in-svg-format-v0-sudz5o3s1vn91.png%3Fwidth%3D640%26crop%3Dsmart%26auto%3Dwebp%26s%3D3d0f6a0ac06378c33b5507e12ee380cb0af654dc&f=1&nofb=1&ipt=0455160604280be5d0a3a5e56062055a1a5cf59e2a4aa9ebf59c07fd3d290de1&ipo=images" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpreview.redd.it%2Fwindows-11-logo-in-svg-format-v0-sudz5o3s1vn91.png%3Fwidth%3D640%26crop%3Dsmart%26auto%3Dwebp%26s%3D3d0f6a0ac06378c33b5507e12ee380cb0af654dc&f=1&nofb=1&ipt=0455160604280be5d0a3a5e56062055a1a5cf59e2a4aa9ebf59c07fd3d290de1&ipo=images" alt="Windows 11 logo"/>
             </div>
         </div>
 
         <strong>Why?</strong>
-        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
-
+        <p>A typical everyday computer and it's the closest match to the Goose author's Windows setup.</p>
+        <br>
         <h3>OnePlus Nord4</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS: OxygenOS 15</li>
+                    <li>OS: OxygenOS 16.0.5</li>
                     <li>CPU: Octa-core (1x2.8 GHz Cortex-X4 & 4x2.6 GHz Cortex-A720 & 3x1.9 GHz Cortex-A520)</li>
-                    <li>CPU cache:</li>
-                    <li>RAM: 8GB RAM</li>
+                    <li>RAM: 12GB RAM</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg-prd-pim.poorvika.com%2Fproduct%2FOneplus-nord-ce4-5g-dark-chrome-256gb-8gb-ram-Front-Back-View.png&f=1&nofb=1&ipt=9ae1bb390a92c347cccce9e69701206e425b9fd6a5c86bd5f71b604dedf4abe7&ipo=images" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg-prd-pim.poorvika.com%2Fproduct%2FOneplus-nord-ce4-5g-dark-chrome-256gb-8gb-ram-Front-Back-View.png&f=1&nofb=1&ipt=9ae1bb390a92c347cccce9e69701206e425b9fd6a5c86bd5f71b604dedf4abe7&ipo=images" alt="Picture of OnePlus Nord 4"/>
             </div>
         </div>
 
         <strong>Why?</strong>
-        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
-
-        <h3>Linux Mint 22 through USB (AMD)</h3>
+        <p>It's a modern ARM phone, it also uses the clang compiler instead of gcc.</p>
+        <br>
+        <h3>Linux Mint 22.3 through USB (AMD)</h3>
         <div class="content_picture">
             <div>
                 <strong>Specs:</strong>
                 <ul>
-                    <li>OS:</li>
-                    <li>CPU:</li>
-                    <li>CPU cache:</li>
-                    <li>RAM:</li>
+                    <li>OS: Linux Mint 22.3</li>
+                    <li>CPU: AMD Ryzen 7 4800H</li>
+                    <li>RAM: 24GB Ram</li>
                 </ul>
             </div>
             <div>
-                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.freebiesupply.com%2Flogos%2Flarge%2F2x%2Flinux-mint-logo-png-transparent.png&f=1&nofb=1&ipt=a2828eb0da279f2fc519f6c64dd2628e4cff3df3f1cad3f676efacd64ae7701a&ipo=images" alt="Picture of Arduino UnoQ"/>
+                <img class="small_picture" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.freebiesupply.com%2Flogos%2Flarge%2F2x%2Flinux-mint-logo-png-transparent.png&f=1&nofb=1&ipt=a2828eb0da279f2fc519f6c64dd2628e4cff3df3f1cad3f676efacd64ae7701a&ipo=images" alt="Linux Mint logo"/>
             </div>
         </div>
 
         <strong>Why?</strong>
-        <p>Cause it's a wee lil baby and it's cute and awesome.</p>
-
+        <p>Same hardware as the laptop, different operating system, we wanted to find out the difference in performance on the same hardware
+            but with a different operating system.</p>
     </div>
+    <br>
             <!-- Section 4-->
-    <h2>The Algorithms</h2>
-    <p>We ran this and this in this order</p>
+    <h2 id="algorithms">The Algorithms</h2>
+    <p>We didn't pick everything randomly, we specifically picked them because each test puts pressure on a different part of the computer,
+        that way, if a language is slow, we can observe what it's slow at.</p>
 
     <h3>Startup</h3>
     <strong>Why?</strong>
     <p>Funny enough, we start with a test that isn't really an algorithm: it runs an empty program in each language and measures
         how long it takes to launch. Since the program does no meaningful work, the result mostly reflects process startup and runtime initialization.</p>
 
-    <h3>N-Body</h3>
+    <h3><a href="https://benchmarksgame-team.pages.debian.net/benchmarksgame/description/nbody.html#nbody">N-Body</a></h3>
     <strong>Why?</strong>
+    <p>Simulates planets pulling on each other, this is done with math and decimal numbers.</p>
 
-    <h3>Sort</h3>
+    <h3><a href="https://visualgo.net/en/sorting?slide=1">Sort</a></h3>
     <strong>Why?</strong>
+    <p>Quicksorts millions of numbers, this moves data through memory.</p>
 
     <h3><a href="https://byte-sized-algorithms.vercel.app/#/binary-trees/1">Binary Trees</a></h3>
     <strong>Why?</strong>
+    <p>Builds and throws away huge numbers of tiny tree nodes, thus creating lots of small pieces of memory.</p>
 
-    <h3>Hashmap</h3>
+    <h3><a href="https://visualgo.net/en/hashtable">Hashmap</a></h3>
     <strong>Why?</strong>
+    <p>Stores and looks up millions of keys. Allocation plus hashing (turning a key into a position)</p>
 
-    <h3>Mandelbrot</h3>
+    <h3><a href="https://benchmarksgame-team.pages.debian.net/benchmarksgame/description/mandelbrot.html#mandelbrot">Mandelbrot</a></h3>
     <strong>Why?</strong>
-    <p>Cause it's a wee lil baby and it's cute and awesome.</p>
+    <p>Draws a fractal, split across threads, it uses all CPU core at once.</p>
 
-            <!-- Section 5-->
-    <h1>The results</h1>
-            <!-- Section 6-->
-    <h1>Hurdles</h1>
-            <!-- Section 7-->
-    <h1>In conclusion</h1>
-  </div>
+    <h1 id="how_it_works">How does the benchmark work?</h1>
+    <p>So as mentioned above,six tests are implemented in C, C++, Rust, Zig, Go and Goose. Every language uses the same algorithm, inputs and parameters, and random data comes from the
+        same hand-written xorshift64 generator with a fixed seed. Before any timing, each program's output is checked against the C version. A result only counts if it matches, which proves that
+        every program does the same work.</p>
+    <p>Each program is compiled with release optimizations, without hand-written SIMD or unsafe code, and timed with hyperfine. Each measurement uses 3 warm-up runs and at least 10 timed runs, and we
+        report the mean and standard deviation. A 30-second pause before each benchmark lets the CPU cool to the same temperature. Tests run at three data sizes (the Allview A5 Ready only ran the small and medium sizes).</p>
+    <p>The results of the benchmarks are compared to C (C=1.0) and summarized with the geometric mean, alongside peak memory use, binary size and compile time.</p>
+
+    <!-- Section 5-->
+    <h1 id="results">The results</h1>
+    <div class="box">
+        <h3>
+            TL:DR
+        </h3>
+        <div>
+            <p>The tests concluded that no language is consistently faster than C. Each of the selected languages (Rust, Zig, Go and Goose) beat C on some tests and devices and lose on others.
+                Most of the differences come from the compiler, the memory allocator and the platform, not from the language itself.</p>
+        </div>
+    </div>
+    <table>
+        <caption class="source"><i>Table 2. Geometric mean runtime relative to C, excluding binary trees (C = 1.0, lower is faster)</i></caption>
+        <tr>
+            <th>Device</th>
+            <th>C++</th>
+            <th>Rust</th>
+            <th>Zig</th>
+            <th>Go</th>
+            <th>Goose</th>
+            <th>Goose (w/ binary trees)</th>
+        </tr>
+        <tr>
+            <td>Laptop, Windows 11</td>
+            <td>1.01</td>
+            <td>0.94</td>
+            <td>1.02</td>
+            <td>1.21</td>
+            <td>1.05</td>
+            <td>0.63</td>
+        </tr>
+        <tr>
+            <td>Laptop, Linux Mint</td>
+            <td>0.99</td>
+            <td>0.93</td>
+            <td>0.95</td>
+            <td>1.16</td>
+            <td>1.02</td>
+            <td>0.71</td>
+        </tr>
+        <tr>
+            <td>Desktop PC, Linux</td>
+            <td>1.01</td>
+            <td>0.81</td>
+            <td>0.86</td>
+            <td>1.00</td>
+            <td>1.02</td>
+            <td>0.74</td>
+        </tr>
+        <tr>
+            <td>OnePlus Nord 4</td>
+            <td>1.09</td>
+            <td>1.13</td>
+            <td>1.13</td>
+            <td>1.37</td>
+            <td>1.21</td>
+            <td>0.70</td>
+        </tr>
+        <tr>
+            <td>Arduino UNO Q</td>
+            <td>0.97</td>
+            <td>0.90</td>
+            <td>1.12</td>
+            <td>1.59</td>
+            <td>1.06</td>
+            <td>0.61</td>
+        </tr>
+        <tr>
+            <td>Allview A5 Ready (medium size)</td>
+            <td>1.11</td>
+            <td>0.91</td>
+            <td>1.10</td>
+            <td>1.26</td>
+            <td>1.27</td>
+            <td>0.81</td>
+        </tr>
+    </table>
+    <br>
+    <figure>
+        <img src="images/Media geometrică a timpului relativ la C pe fiecare dispozitiv (fără binary trees).png" alt="Geometric mean of time relative to C on each device (excluding binary trees)">
+        <figcaption class="source"><i>Image 1. Geometric mean of time relative to C on each device (excluding binary trees)</i></figcaption>
+    </figure>
+    <p>No language is consistently faster than C (C=1.0), each of them wins on one device but loses on another. C++ remains close to C everywhere because they use the same compiler.
+        There are some noticeable differences from a platform to another, Go is equal to C on the PC but the slowest on the UNO Q, and Zig is faster than C on PC but slower on the UNO Q.</p>
+
+    <h3>N-Body: The compiler mattered.</h3>
+    <figure>
+        <img src="images/Nbody_Result.png" alt="N-body: time relative to C on each device">
+        <figcaption class="source"><i>Image 2. N-body: time relative to C on each device</i></figcaption>
+    </figure>
+    <p>The most interesting result of the bunch came from the N-Body. On x86 computers where C is compiled with GCC, Rust and Zig are clearly faster than C, and even on the computer with an older GCC version (11.4)
+        even Go was faster than C. But on the other hand, on the Nord 4 phone where C is compiled with clang which uses the same backend LLVM like Rust and Zig, the advantage disappears and C becomes the fastest!
+        So the result suggests that the difference on x86 comes from the compiler (gcc vs LLVM), not from the languages.</p>
+    <p>But there is a catch, and this explanation isn't proven: the phone has a different architecture, ARM, and on ARM, the C compiler can apply something called "floating-point contraction" which is basically a shortcut that turns a multiplication followed
+        by an addition (a*b+c), into one instruction FMA (fused multiply-add) which makes the result faster but slightly different. Rust and Zig don't do this by default, and this probably also explains why Goose performed so badly on the Nord 4,
+        because the Goose runtime explicitly turns this optimisation off. Oddly, C++ was slower than C on the Nord 4 even though it uses the same compiler, and we couldn't explain why.</p>
+
+    <h3>Binary trees - the allocator, not the language</h3>
+    <p>Binary trees has the most differences in our study, Goose is 5 - 14 times faster than C on each device, but the result shouldn't be cited as an advantage of the language: Goose keeps nodes in a pool that is deallocated all at once,
+        whereas the other languages ​​allocate and deallocate each node individually. The test, therefore, compares a pool-based approach against `malloc`, rather than comparing two languages.</p>
+    <figure>
+        <img src="images/BinaryTrees.png" alt="Binary trees: time relative to C on each device">
+        <figcaption class="source"><i>Image 3. Binary trees: time relative to C on each device</i></figcaption>
+    </figure>
+    <p>The advantage of Goose is smallest on Linux, where `malloc` is fast, and largest on Windows, Android, and UNO Q. The same effect explains the results for other languages: on Windows, Zig and Go outperform C by more than a factor of two
+        because they use their own allocation mechanisms, yet on the same laptop, running Linux, this difference disappears.</p>
+    <h3>Beyond speed</h3>
+    <p>Memory use was close for most languages. Go used about a third more memory on the hash map (the cost of the garbage collector), while on binary trees
+        Zig and Goose used about half the memory C did. Binary sizes include debug info, which mostly explains the large Zig and Rust binaries, and Go packs its
+        whole runtime into every program. Zig and Go compiled the slowest, because they also recompile the parts of the standard library they use.</p>
+    <table>
+        <caption class="source"><i>Table 3. Binary size and compile time (range across the six tests)</i></caption>
+        <tr>
+            <th>Language</th>
+            <th>Size, Windows</th>
+            <th>Size, i3 (Linux)</th>
+            <th>Compile, Windows</th>
+            <th>Compile, i3 (Linux)</th>
+        </tr>
+        <tr><td>C</td><td>38–46 KB</td><td>16–20 KB</td><td>0.19–0.33 s</td><td>23–96 ms</td></tr>
+        <tr><td>C++</td><td>38–102 KB</td><td>16–37 KB</td><td>0.19–0.99 s</td><td>25–326 ms</td></tr>
+        <tr><td>Rust</td><td>1.2 MB</td><td>438–503 KB</td><td>0.47–0.90 s</td><td>113–295 ms</td></tr>
+        <tr><td>Zig</td><td>4.6 KB–868 KB</td><td>1.0–4.2 MB</td><td>0.3–10.6 s</td><td>0.1–10.6 s</td></tr>
+        <tr><td>Go</td><td>1.9–2.5 MB</td><td>1.9–2.4 MB</td><td>2.8–4.6 s</td><td>1.4–2.2 s</td></tr>
+        <tr><td>Goose</td><td>43–61 KB</td><td>18–40 KB</td><td>0.94–1.40 s</td><td>91–320 ms</td></tr>
+    </table>
+    <!-- Section 6-->
+    <h1 id="hurdles">Hurdles</h1>
+    <strong>Goose: the most work</strong>
+    <p>No Goose compiler for ARM. For the two phones and the Arduino board, the Goose programs were translated into C on an x86 PC, and that C file was compiled on each device.
+    The 32-bit phone (A5 Ready) needed less memory. Each Goose data stack normally reserves 2 GB, which doesn't fit on a 32-bit device, so it was cut to 256 MB.</p>
+
+    <strong>Device-wide setup</strong>
+    <p><strong>Allview A5 Ready:</strong> programs were cross-compiled (built on another machine with gcc 11.4) for a basic ARMv7 target, without SIMD instructions for decimal numbers.</p>
+    <p><strong>Laptop on Linux:</strong> ran from a live USB stick with Linux Mint 22.3. This was the most time consuming part of the project because it took a lot of time for rufus to format the USB drive for Ubuntu, and once it
+        did format it, it took ages for the OS to boot, so we switched to Mint instead.</p>
+    <h1 id="limitations">Limitations</h1>
+    <ul>
+        <li>Each test has a single implementation per language, written by us, and the way a program is written can affect the result as much as the language does.
+            The six tests are small and don't cover every kind of real program, and we didn't rerun the Goose author's own tests.</li>
+        <li>Compiler versions differ between devices (gcc 11.4–16.2 and clang 21.1.8 for C, C++ and Goose; Go 1.18.1 on the PC and 1.24–1.27 elsewhere), so languages
+            are only compared within each device. On the laptop, the Windows vs Linux comparison also includes a different gcc version.</li>
+        <li>Zig was compiled for the exact CPU on the x86 machines and the UNO Q, while the other languages were compiled for the generic version of the architecture.</li>
+        <li>On the ARM devices, the N-body and Mandelbrot results are partly affected by floating-point contraction.</li>
+        <li>The CPU frequency on the phones can't be locked without root access, and memory use wasn't measured on Windows.</li>
+        <li>On Windows, with all 16 threads busy, the Mandelbrot results varied as much as the differences between languages, so we can't rank them there (on Linux it was stable).</li>
+        <li>Some results remain unexplained: the hash map was slower on Linux than on Windows on the same laptop, and a few phone results are still a mystery.</li>
+    </ul>
+    <!-- Section 7-->
+    <h1 id="conclusion">In conclusion</h1>
+    <p><strong>So can anything beat C?</strong> Sometimes, yea, but nothing beats it consistently. Rust, Zig, Go and Goose beat C on some tests and devices but lose on others.
+        Most of the difference comes from the compiler, the memory allocator and the platform, not from the language itself!</p>
+    <h3>What we found:</h3>
+     <strong>Goose didn't confirm its author's claims on our tests.</strong>
+     <p>Because Goose compiles to C and uses the same C compiler, it performed about the same as C on the x86 machines and the UNO Q (it was slower on the phones).
+            Its noticeable win on the binary trees came from storing nodes in a pool, not from the language itself.
+            We did not test workloads with lots of variable-size data, where the author reports his biggest gains, so that part of the claim remains open.</p>
+    <br>
+    <strong>The compiler mattered more than the language.</strong>
+    <p>Rust and Zig beat gcc-compiled C on N-body, but the advantage disappeared when C was built with clang, which uses the same LLVM backend.
+            So in the end, I suppose all this fighting among online communities it's pointless, it doesn't matter what you use as long as it works and performs well, so instead of fighting over what tools to use
+            just make things!</p>
+    <br>
+    <strong>Rankings changed from platform to platform.</strong>
+    <p>This was expected, a language could tie C on one device and come last on another. But the interesting part was that starting a program was about
+            17× slower on Windows 11 than on Linux on the same laptop which says a lot about the state the operating system is in right now.</p>
+    <br>
+    <strong>Safety does not have to cost much speed.</strong>
+    <p>Safe Rust stayed close to C, and was often faster, on most devices.</p>
+
+    <div class="center_div">
+        <p>And that concludes our study! Thank you for taking the time to go through it! :)</p>
+    </div>
+
+    </div>
+    <br>
 </body>
 </html>

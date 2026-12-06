@@ -93,3 +93,9 @@ tr:nth-child(even) {
 .source {
     caption-side: bottom;
 }
+
+.center_div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
